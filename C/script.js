@@ -1,8 +1,19 @@
-// HARD-CODED VALID USERS
+/*************************************************
+ * Task C – Login Page (Frontend Only)
+ * ---------------------------------------------
+ * This file contains all logic for:
+ * - Email validation
+ * - Password validation
+ * - Showing error messages
+ * - Successful login screen
+ * - Logout functionality
+ **************************************************/
+
+// HARDCODED VALID USERS (FAKE DATABASE)
 const VALID_USERS = [
   {
     email: "test@example.com",
-    password: "Test@1234!" // meets all password rules
+    password: "Test@1234!"
   },
   {
     email: "user@example.com",
@@ -10,7 +21,7 @@ const VALID_USERS = [
   }
 ];
 
-// DOM ELEMENTS 
+// GET DOM ELEMENTS
 const loginContainer = document.getElementById("login-container");
 const welcomeContainer = document.getElementById("welcome-container");
 
@@ -24,8 +35,8 @@ const credentialsError = document.getElementById("credentials-error");
 
 const welcomeMessage = document.getElementById("welcome-message");
 const logoutButton = document.getElementById("logout-button");
-
 const forgotPasswordLink = document.getElementById("forgot-password");
+
 
 // CLEAR ALL ERROR MESSAGES
 function clearErrors() {
@@ -39,30 +50,27 @@ function validatePasswordRules(password) {
   if (password.length < 8 || password.length > 16) {
     return "Password must be between 8 and 16 characters.";
   }
-
   if (!/[A-Z]/.test(password)) {
     return "Password must contain at least one uppercase letter.";
   }
-
   if (!/[a-z]/.test(password)) {
     return "Password must contain at least one lowercase letter.";
   }
-
   if (!/[0-9]/.test(password)) {
     return "Password must contain at least one number.";
   }
-
   if (!/[^A-Za-z0-9]/.test(password)) {
     return "Password must contain at least one symbol.";
   }
-
-  return ""; // No problems
+  return "";
 }
+
 
 // FORM SUBMISSION HANDLER
 loginForm.addEventListener("submit", function (event) {
-  event.preventDefault(); // prevent actual submit to server
-  clearErrors();
+  event.preventDefault(); // Stop actual form submission
+
+  clearErrors(); // Reset previous errors
 
   const email = emailInput.value.trim();
   const password = passwordInput.value;
@@ -75,41 +83,43 @@ loginForm.addEventListener("submit", function (event) {
     hasError = true;
   }
 
-  // Find matching user if exists
+  // Find the user in our fake database
   const user = VALID_USERS.find((u) => u.email === email);
 
-  // Non-existent email
   if (!hasError && !user) {
     emailError.textContent = "This email does not exist.";
     hasError = true;
   }
 
-  // PASSWORD VALIDATION
-  const passwordErrorMsg = validatePasswordRules(password);
-  if (passwordErrorMsg !== "") {
-    passwordError.textContent = passwordErrorMsg;
+  // PASSWORD VALIDATION 
+  const passwordProblem = validatePasswordRules(password);
+  if (passwordProblem !== "") {
+    passwordError.textContent = passwordProblem;
     hasError = true;
   }
 
-  // Check incorrect password
+  // Wrong password
   if (!hasError && user && user.password !== password) {
     credentialsError.textContent =
       "Email exists, but the password is incorrect.";
     hasError = true;
   }
 
-  // If any error, stop login
+  // If errors exist → stop here
   if (hasError) {
     return;
   }
 
+
   // SUCCESSFUL LOGIN
   loginContainer.classList.add("hidden");
   welcomeContainer.classList.remove("hidden");
+
   welcomeMessage.textContent = `Welcome, ${email}!`;
 });
 
-// LOGOUT 
+
+// LOGOUT HANDLER
 logoutButton.addEventListener("click", function () {
   loginForm.reset();
   clearErrors();
@@ -118,12 +128,14 @@ logoutButton.addEventListener("click", function () {
   loginContainer.classList.remove("hidden");
 });
 
-// FORGOT PASSWORD
+
+// 7. FORGOT PASSWORD POPUP
 forgotPasswordLink.addEventListener("click", function (event) {
   event.preventDefault();
   alert(
-    "Password reset is not implemented in this demo.\n\n" +
-      "Try logging in using:\n" +
-      "Email: test@example.com\nPassword: Test@1234!"
+    "Password recovery is disabled for this demo.\n\n" +
+      "Use the valid test credentials:\n" +
+      "Email: test@example.com\n" +
+      "Password: Test@1234!"
   );
 });
