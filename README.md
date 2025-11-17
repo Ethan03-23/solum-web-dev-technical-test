@@ -39,23 +39,7 @@ Add Python to PATH
 
 
 # 3. Project Structure
-Solum-Practical-Questions/
-│
-├── README.md
-│
-├── A/ <-- Task A (Python)
-│   ├── main.py <-- Fully commented Python solution
-│   └── input.txt <-- Example test input
-│
-├── B/ <-- Task B (Python)
-│   ├── main.py <-- Fully commented Python solution
-│   └── input.txt <-- Example test input
-│
-└── C/ <-- Task C (Frontend)
-    ├── index.html <-- Login page UI
-    ├── styles.css <-- UI styling
-    └── script.js <-- Validation + logic
-
+<img width="446" height="321" alt="image" src="https://github.com/user-attachments/assets/b3c5ea86-21db-4308-9aa3-c2cae1a5f757" />
 
 
 
